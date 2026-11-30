@@ -2,6 +2,7 @@
   export function Entete () {
     return (
   <header>
+
         <h1>
           Budget Participatif de la Ville de Paris
           <br />

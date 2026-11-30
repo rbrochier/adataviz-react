@@ -44,6 +44,26 @@ header {
   border-radius: 8px;
 }
 
+.modale-cookies {
+  max-width: 420px;
+  border: none;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modale-cookies::backdrop {
+  background: rgba(20, 33, 61, 0.5);
+}
+
+.modale-boutons {
+  display: flex;
+  gap: 10px;
+}
+
+.modale-boutons button {
+  flex: 1;
+}
 h1 {
   background-color: #3a59b7;
   border-radius: 8px;

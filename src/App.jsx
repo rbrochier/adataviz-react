@@ -1,12 +1,14 @@
 import { Entete } from "./components/Entete.jsx";
 import { Carte } from "./components/Carte.jsx";
 import { useState, useEffect } from "react";
+import { ModaleCookies } from "./components/ModaleCookies.jsx";
 import {
   filtrerParNom,
   extraireThematiques,
   filtrerParThematique,
   formaterDonnees,
 } from "./utils.js";
+
 /* import { Entete } from "./components/Entete.jsx"; */
 
 function App() {
@@ -24,6 +26,14 @@ function App() {
   const [chargementEnCours, setChargementEnCours] = useState(true);
   const [erreurChargement, setErreurChargement] = useState(false);
   const projet = resultats[index];
+  const [choixCookies, setChoixCookies] = useState(
+    localStorage.getItem("cookies"),
+  );
+
+  const enregistrerChoix = (choix) => {
+    localStorage.setItem("cookies", choix);
+    setChoixCookies(choix);
+  };
 
   useEffect(() => {
     const charger = async () => {
@@ -82,11 +92,11 @@ function App() {
   return (
     <>
       <Entete />
-
+      {choixCookies === null && <ModaleCookies onChoix={enregistrerChoix} />}
       <main>
-         <p id="compteur-projets">
-                  Projet {index + 1}/{resultats.length}
-                </p>
+        <p id="compteur-projets">
+          Projet {index + 1}/{resultats.length}
+        </p>
         <section className="recherche">
           <form id="form-recherche" onSubmit={lancerRecherche}>
             <label htmlFor="site-search">Rechercher un projet :</label>
@@ -101,7 +111,7 @@ function App() {
         </section>
         {chargementEnCours && <p>Chargement des projets…</p>}
         {erreurChargement && <p>Impossible de charger les projets.</p>}
-      
+
         {themeChoisi === null && (
           <section className="menu-themes">
             <h2>Thématiques</h2>
@@ -124,45 +134,48 @@ function App() {
         )}
         {afficherCartes && (
           <section className="carte-projet">
-  <button type="button" className="lien-retour" onClick={retourMenu}>
-    ← Thématiques
-  </button>
+            <button type="button" className="lien-retour" onClick={retourMenu}>
+              ← Thématiques
+            </button>
 
-  {themeChoisi !== null && <h2>{themeChoisi}</h2>}
+            {themeChoisi !== null && <h2>{themeChoisi}</h2>}
 
-  {resultats.length === 0 && (
-    <p>Aucun projet ne correspond à « {recherche} ».</p>
-  )}
+            {resultats.length === 0 && (
+              <p>Aucun projet ne correspond à « {recherche} ».</p>
+            )}
 
-  {projet && (
-    <>
+            {projet && (
+              <>
+                <Carte
+                  key={projet.id}
+                  titre={projet.titre}
+                  arrondissement={projet.arrondissement}
+                  avancement={projet.avancement}
+                  annee={projet.annee}
+                  budget={projet.budget}
+                  lien={projet.lien}
+                  direction={projet.direction}
+                />
 
-      <Carte
-        key={projet.id}
-        titre={projet.titre}
-        arrondissement={projet.arrondissement}
-        avancement={projet.avancement}
-        annee={projet.annee}
-        budget={projet.budget}
-        lien={projet.lien}
-        direction={projet.direction}
-      />
-
-      <div id="bouton-navigation">
-        <button type="button" onClick={precedent} disabled={index === 0}>
-          ← Précédent
-        </button>
-        <button
-          type="button"
-          onClick={suivant}
-          disabled={index >= themeChoisi.length - 1}
-        >
-          Suivant →
-        </button>
-      </div>
-    </>
-  )}
-</section>
+                <div id="bouton-navigation">
+                  <button
+                    type="button"
+                    onClick={precedent}
+                    disabled={index === 0}
+                  >
+                    ← Précédent
+                  </button>
+                  <button
+                    type="button"
+                    onClick={suivant}
+                    disabled={index >= themeChoisi.length - 1}
+                  >
+                    Suivant →
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
         )}
       </main>
 
