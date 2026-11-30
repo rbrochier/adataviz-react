@@ -1,6 +1,6 @@
 export const formaterDonnees = (element) => ({
   theme: element.thematique,
-  titre: element.titre_projet_gagnant,
+  titre: element.titre_projet_gagnant || "Projet sans titre",
   arrondissement: element.arrondissement_projet_gagnant,
   avancement: element.avancement_projet,
   annee: element.edition,

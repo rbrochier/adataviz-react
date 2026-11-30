@@ -13,7 +13,7 @@ import {
 
 function App() {
   const url =
-    "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/bp_projets_gagnants/records?limit=100";
+  "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/bp_projets_gagnants/exports/json";
   const [donnees, setDonnees] = useState([]);
   const [saisie, setSaisie] = useState("");
   const [recherche, setRecherche] = useState("");
@@ -43,7 +43,7 @@ function App() {
           throw new Error("Erreur HTTP" + reponse.status);
         }
         const json = await reponse.json();
-        setDonnees(json.results.map(formaterDonnees));
+        setDonnees(json.map(formaterDonnees));
       } catch (error) {
         setErreurChargement(true);
         console.log(error);
